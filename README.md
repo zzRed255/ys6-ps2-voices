@@ -29,3 +29,9 @@ Include the PC store, game language, voice language, scene and character. Loggin
 [Build and test instructions](BUILDING.md) cover the 32-bit Windows toolchain. The [dialogue map](ys6voice_map.txt) pairs PC dialogue identifiers and caption names with audio filenames.
 
 The mod code is licensed under [GPL-3.0-only](LICENSE). See [NOTICE.md](NOTICE.md) for attribution and third-party terms. This is an unofficial fan project. Game assets belong to their respective owners.
+
+## Credit
+
+- **zzRed255** — Project creator and testing.
+- **OpenAI Codex (ChatGPT)** — Primary programming, reverse engineering assistance, debugging and optimization.
+- **Anthropic Claude** — Initial research and implementation.
