@@ -1,0 +1,228 @@
+YS VI: THE ARK OF NAPISHTIM - PS2 VOICE MOD
+
+Adds PS2 Japanese or US English voices to dialogue in the Windows PC game. PC text
+is the default. Some dialogue is still unvoiced; this is not complete coverage.
+
+INSTALLATION
+1. Close the game. Back up any existing dsound.dll and ps2\ys6voice_map.txt.
+2. Extract this release beside ys6_win_dx9.exe, not into the release subfolder.
+3. Place your own US PS2 DVD image (SLUS_209.80, uncompressed .iso) next
+   to ys6_win_dx9.exe. Any ISO filename works. Allow about 2 GB of free
+   space in the game folder. Launch the DX9 game and let setup finish.
+   On first launch the mod reads both voice archives and Konami's English
+   script from the disc. It writes PCM WAV files, including files with
+   the original .wa extension, and one voices.idx per language. Repeated
+   or missing names use numbered filenames so no recording is overwritten.
+   Keep the index files. You can move the ISO away once setup completes.
+   If interrupted, launch with the ISO again to fill missing files. Existing
+   files are preserved. Use Voices Mod > Verify / Repair for missing or changed clips
+   after setup completes.
+   For manual installs, you can still use ps2\voice\Voice.bin or loose
+   .wav/.wa files there. A single Voice.bin supplies its own language.
+   To keep both archives without extraction, use Voice_jp.bin and Voice_en.bin
+   in ps2\voice. The selected imported set takes priority over legacy files.
+   Three mapped Japanese recordings have no verified English counterpart
+   and remain silent in English (V_Leav_040, V02_Toksa_043, V_Maple_500).
+   Import preserves the audio physically present on disc. It cannot
+   repair the end of the last clip in either archive.
+4. Optional Konami English dialogue
+   ISO setup creates ps2\script\konami.bin directly from the US disc.
+   For manual installation, place Data.ysd in ps2. The source is
+   ENDATA\SCENE\Data.ysd on the US PS2 disc. The next DX9 launch creates
+   the small script file. Once verified, you can move Data.ysd elsewhere.
+   Keep the generated dialogue private, just like your game audio.
+   Open config_dx9.exe, choose Voices Mod, check "Use Konami English script"
+   and click Apply or OK. Start the game in English. Uncheck to restore
+   the PC translation. The setting does not change the voice archive.
+   Matching voiced pages use the PS2 wording. Unmapped or ambiguous pages,
+   unsupported button prompts, menus and image captions retain PC text.
+   If the file is absent or unreadable the game keeps its own text.
+5. Launch the DX9 version of the game and speak to an NPC.
+
+Required layout:
+  ys6_win_dx9.exe             (your existing PC game)
+  dsound.dll                 (this mod)
+  ps2\ys6voice_map.txt        (this mod)
+  ps2\ys6voice.ini            (optional settings, included)
+  ps2\voice\jp\               (imported Japanese clips and voices.idx)
+  ps2\voice\en\               (imported English clips and voices.idx)
+  ps2\script\konami.bin       (imported English dialogue)
+    OR ps2\voice\Voice.bin    (manual audio)
+    OR ps2\voice\*.wav / *.wa
+  ps2\assets\w_option.dds     (replacement options background)
+  ps2\assets\voice_volume.dds (English voice slider label)
+  ps2\assets\voice_volume_jp.dds (Japanese voice slider label)
+
+CONFIGURATION TOOL
+Open config_dx9.exe and choose Voices Mod.
+- Voice language selects Japanese or English audio.
+- Voice volume sets the same 0 to 100% level as the in-game slider.
+- Use Konami English script selects PS2 dialogue for supported pages.
+- Lower BGM volume during voices temporarily reduces music during speech.
+- Autoplay dialogue sets the saved AUTO state. Choose Fast (0.5s), Normal
+  (1s) or Slow (2s) for the delay. An existing custom INI delay is preserved
+  until you select a preset and save.
+Point to a control or use Tab to read its description on the right.
+Autoplay dialogue and Speed share ps2\assets\auto-preview.png.
+The Konami script preview uses ps2\assets\script-comparison.png.
+To override it, place comparison.png in the same folder.
+The BGM percentage and logging remain available in ps2\ys6voice.ini.
+Click Apply or OK to save. Cancel discards unsaved settings. Restart the game
+for changes to take effect. The original launcher executable stays unchanged.
+
+VERIFY / REPAIR
+First import writes about 1.62 GB. Once both indexes and the script are in
+place, normal launches skip extraction. Run Verify only when you want to
+check the installation. It reads both languages and the disc data each time.
+Keep the ISO connected until the check and any repairs finish.
+
+Close the game and put your US PS2 ISO beside config_dx9.exe. On Voices Mod, choose
+Verify / Repair. Verification checks 8,388 recordings, both voices.idx files
+and ps2\script\konami.bin. It does not write to these files. If differences are found,
+choose No to keep your files, or Yes to recheck and restore only the flagged files.
+This includes custom versions of the original files. Each replaced file is
+backed up alongside it with a numbered .bak suffix. Cancel in the launcher
+cannot undo repairs. Custom maps, settings and unrelated files are ignored.
+
+UPGRADING FROM THE OLD FOLDER LAYOUT
+Move ys6voice.ini, ys6voice_map.txt and the voice folder from the game root into
+ps2. Preserve your INI and custom map when updating. This build reads only the
+ps2 copies; old root copies are ignored. Keep dsound.dll
+in the game root. The optional log is now saved to ps2\ys6voice.log.
+
+No Python, compiler, speech model or internet connection is needed to play.
+Tested on GOG DX9. A player also confirmed Steam DX9 support. Other executables, DX8, and other
+regional PS2 archives are not verified. Recovery used SLUS_209.80 JPDATA.
+
+SETTINGS - ps2\ys6voice.ini
+[voice]
+Voice language=jp
+volume=100
+Enable logging=true
+Use Konami English script=false
+Lower BGM volume during voices=true
+BGM volume during voices=80
+autoplay=false
+autoplay_speed=1
+
+volume: voice volume, 0-100. You can also adjust Voice Volume in the game's
+Settings menu, directly below SFX Volume. Select it and use left/right or drag
+the slider, then press Cancel to return to the settings list and save it.
+The new volume applies to subsequent voice clips; an already-playing clip keeps
+its original volume. Restore Default also resets voice volume to 100.
+The native slider requires the supported DX9 menu code. If another executable
+or mod changes that code, this extension is skipped and volume= still works.
+Logging is on by default. Set Enable logging=false to stop writing ps2\ys6voice.log. Disabled logging does not create or overwrite an existing log file.
+Lower BGM volume during voices: true to lower music during speech; false to disable.
+BGM volume during voices: remaining music percentage, 0-100. For example, 60
+means music drops to 60% of its current level. Music waits autoplay_speed * 1.1 seconds after the clip ends, then fades
+back over 0.5 seconds while Auto is on. When Auto is off, recovery begins
+immediately after speech ends, as before. Disabling Auto cancels a pending delay.
+Restart after editing the INI or changing the voice map/audio files. Changes
+made using the in-game Voice Volume slider do not require a restart.
+When updating, keep your existing ys6voice.ini if you want to retain your settings.
+
+AUTO-ADVANCE MODE
+During dialogue, press your assigned Use Special button (keyboard or controller)
+to toggle Auto. It remembers your last choice in autoplay=true/false. When on, each normal dialogue page
+advances autoplay_speed seconds after BOTH its voice and scrolling finish.
+Unvoiced pages allow extra reading time. You can still press OK manually. Choices
+remain manual. The countdown resets when paused, unfocused, or text is hidden.
+The AUTO marker uses ps2\assets\auto_sign.dds, above the green completion dot.
+Replace this DDS to customize it; restart the game to reload it.
+autoplay: remembered Auto state (true/false, default false). Saved on each
+actual toggle, with no per-frame writes. You can also edit it before launching.
+autoplay_speed: delay in seconds (default 1); decimals such as 0.5 or 1.25
+are supported. Range 0-600; invalid values fall back to 1. Restart to apply.
+The AUTO marker appears and fades in with the native green completion dot.
+Its finalized position is built in; temporary offset settings are removed.
+DDS transparency is combined with the native fade using alpha blending.
+The marker uses the green dot's synchronized brightness pulse.
+Autoplay uses the game's own menu sounds and SFX volume. No extraction
+or extra files are needed. To customize them, place short 16-bit PCM
+WAV files in ps2\assets. Use auto_sound.wav for on and auto_sound_off.wav
+for off. You can replace either sound independently. Removing an override
+restores the original game sound.
+
+BEHAVIOR
+- Options uses ps2\assets\w_option.dds and the appropriate English/Japanese
+  voice_volume DDS based on the game's text language. Restart after replacing
+  textures. If a texture is missing or invalid, the previous menu design is used.
+- Advancing/dismissing dialogue stops its voice.
+- Voiced pages suppress the normal text boops, even after the recording ends.
+- Unvoiced ellipsis-only pages (... or Japanese ellipses) also suppress text
+  boops. Assigned voice clips still play normally.
+- Napishtim's original e_napi_voice effect is suppressed when a V_Napis_ or
+  V_Napi_ replacement clip plays. Missing clips retain the original effect.
+- Voices pause while the game window is inactive and resume when you return.
+- The archive is prepared in the background to reduce first-line startup delay.
+- Alma and Napis text-image captions have 18 voice assignments. Voices start
+  on the script's show command and stop when that caption is hidden. These
+  assignments are editable in ys6voice_map.txt (see below).
+- Identified automatic dialogue and voiced image captions wait for BOTH their
+  original delay and the voice to finish before closing/advancing. Ordinary
+  button-controlled dialogue still advances when you press the button. Missing
+  voice files retain the original timing. No setting is needed to enable this.
+
+CHANGING IMAGE-CAPTION VOICES
+Find the texture name in ps2\ys6voice_map.txt, for example:
+v100.dds	V_Alma_001.wav
+Replace only the WAV filename on the right, keeping the TAB separator. Use the
+name of an existing recording in Voice.bin or your voice folder. Restart the
+game after editing. The caption will wait for the replacement clip to finish.
+The 18 named rows are sorted by WAV filename along with ordinary dialogue rows.
+If a named row is absent, the original assignment is used for compatibility with
+older maps. A nonexistent filename produces no voice for that caption.
+
+OTHER MODS
+Remove the previous combined voice mod before installing. Keep unrelated DLLs.
+This build requires its own dsound.dll. Do not overwrite another mod's file.
+
+TROUBLESHOOTING
+No voices? Check the folder layout, selected language, volume and DX9 executable.
+Set Enable logging=true in ys6voice.ini and restart, then open ps2\ys6voice.log
+and look for hook INSTALLED.
+NOT installed means the executable did not match the hook's expected code.
+Wrong/missing voice: report the scene/NPC and relevant SAY line from the log.
+The log includes the dialogue hash, script, offset, scene and selected clip.
+Copy the log before restarting: each launch with logging enabled replaces it.
+Set Enable logging=false and restart when you have finished diagnosing the issue.
+Some unused recordings are alternate takes or content without a PC dialogue match.
+
+UNINSTALL
+Close the game. Remove this mod's dsound.dll and restore any previous DLL.
+You may also remove the mod files in ps2, including ps2\ys6voice.log. Keep any files used
+by other mods.
+
+SOURCE AND LICENSE
+The mod code is licensed under GNU GPL version 3 (GPL-3.0-only); see LICENSE.
+The matching source release includes BUILDING.md with compilation instructions.
+Game audio, dialogue and other game assets are not covered by the mod license.
+This is an unofficial fan project, not affiliated with the game's publishers.
+
+Trailing voice silence
+The mod scans backward in 10 ms chunks. It can skip a quiet ending of at
+least 100 ms even with faint background noise. It checks both average energy
+and short peaks on each channel. When there is no clear speech nearby, it
+falls back to the original conservative 200 ms near-silence check.
+This changes playback length in manual and Auto modes. Auto still waits for
+both voice playback and text scrolling to finish before starting its delay.
+The autoplay_speed setting controls that delay in seconds.
+Detection runs before voice-volume scaling and checks both stereo channels.
+Leading/interior pauses and entirely silent clips retain their durations.
+This applies to decoded Voice.bin and loose WAV/WA voice playback; original
+files are unchanged. Auto, scripted voice waits, and BGM use the resulting
+playback completion. Detection is conservative and may retain background noise.
+
+PERFORMANCE
+The mod indexes the dialogue map and voice names in memory. It releases
+temporary archive views after indexing. Consecutive lines can reuse an idle
+audio device for two seconds. The monitor sleeps between conversations once
+music has recovered. Konami text loads on first use.
+No new settings are required. On slower devices, set Enable logging=false
+unless diagnosing an issue. The mod does not change rendering resolution.
+
+Alt+Tab
+On supported builds, voices wait for the game's music resume call on return.
+No extra delay or configuration is required.
+

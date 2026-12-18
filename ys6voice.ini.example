@@ -1,0 +1,13 @@
+[voice]
+; Select jp or en in the launcher Voices Mod tab.
+Voice language=jp
+; ISO setup creates ps2\script\konami.bin. Legacy ps2\Data.ysd also works.
+Use Konami English script=false
+autoplay=false
+autoplay_speed=1
+volume=100
+; Set false to disable ps2\ys6voice.log. Restart after changing.
+Enable logging=true
+Lower BGM volume during voices=true
+; Remaining music percentage: 0=mute, 100=no reduction.
+BGM volume during voices=80

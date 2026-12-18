@@ -1,0 +1,27 @@
+Ys VI - PS2 Voices Mod
+
+You need the Windows DX9 version of Ys VI and an uncompressed ISO of
+your own US PlayStation 2 disc (SLUS_209.80). Allow 2 GB of free space.
+
+1. Close the game and launcher. Open the folder containing ys6_win_dx9.exe.
+   If another mod uses dsound.dll, don't overwrite it. If updating this
+   mod, back up your ps2 settings and any custom files first.
+
+2. Extract this ZIP into that folder. You should see dsound.dll and the
+   ps2 folder next to ys6_win_dx9.exe.
+
+3. Put your US PS2 .iso in the same folder. Launch the DX9 game and
+   wait for setup to finish. You can move the ISO away afterward.
+
+4. Japanese voices are on by default. To switch to English, close the
+   game, open config_dx9.exe and choose Voices Mod. For English voices,
+   try "Use Konami English script" too. Click OK and start the game.
+
+Press Use Special during dialogue to toggle autoplay.
+
+Missing voices? Put the ISO back, close the game and choose Verify / Repair
+in the Voices Mod tab. The log is saved in ps2\ys6voice.log. To turn it
+off, set Enable logging=false in ps2\ys6voice.ini and restart the game.
+
+For manual setup, updates and troubleshooting, see
+voices-docs\Voice Mod Reference.txt.
