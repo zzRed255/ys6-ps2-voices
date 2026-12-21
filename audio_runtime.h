@@ -116,10 +116,12 @@ static DWORD WINAPI audio_monitor(void *unused)
     previous = GetTickCount();
     for (;;) {
         DWORD now, pid=0, idle_timeout;
-        int talking, active;
+        int talking, active, reading;
         audio_lock();
         now=GetTickCount();
         idle_timeout=expire_spare(now);
+        tabula_poll();
+        reading=tabula.next!=0;
         active=voice_is_active();
         if(active) {
             GetWindowThreadProcessId(GetForegroundWindow(), &pid);
@@ -132,7 +134,7 @@ static DWORD WINAPI audio_monitor(void *unused)
         previous = now;
         /* An auto-reset event retains a wake even if a line starts between
          * unlocking and waiting. Never sleep through a pause or a BGM ramp. */
-        if(audio_wake && !active && !talking && !g_duck_db) {
+        if(audio_wake && !active && !talking && !g_duck_db && !reading) {
             if(WaitForSingleObject(audio_wake,idle_timeout)==WAIT_FAILED) Sleep(20);
             previous=GetTickCount();
         } else Sleep(20);

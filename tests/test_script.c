@@ -64,6 +64,7 @@ int main(int argc,char **argv)
     for(i=1;i<KONAMI_SLOTS;i++) if(konami_pages[i].length) {
         const char *s=konami_text[i];
         unsigned lines=1,width=0;
+        int previous_space=0;
         assert(*s);
         while(*s) {
             if(*s=='<') {
@@ -72,6 +73,8 @@ int main(int argc,char **argv)
                 else { assert(!strncmp(s,"<color:>",8)); resets++; s+=8; }
                 continue;
             }
+            assert(!previous_space || *s!=' ');
+            previous_space=(*s==' ');
             assert(*s>=32 && *s<127);
             if(*s=='\\' && s[1]=='n') { lines++; width=0; s+=2; }
             else { width++; s++; }
@@ -79,7 +82,7 @@ int main(int argc,char **argv)
         }
     }
     assert(green==50 && blue==2 && resets==50);
-    puts("PASS Ur spacing, 52 colour commands, 50 resets and visible line widths");
+    puts("PASS all visible spacing, Ur and Festival highlights, 52 colour commands, 50 resets and visible line widths");
     for(i=8;i<=12;i++) {
         char wav[32];
         sprintf(wav,"V_Anice_%03d.wav",i);

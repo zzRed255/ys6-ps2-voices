@@ -17,6 +17,11 @@ your own US PlayStation 2 disc (SLUS_209.80). Allow 2 GB of free space.
    game, open config_dx9.exe and choose Voices Mod. For English voices,
    try "Use Konami English script" too. Click OK and start the game.
 
+With either voice language, check "Use Konami English script" to use
+the PS2 English tabulae and captions for Alma and Napishtim. Uncheck
+it for the original PC pictures. If the pictures are missing after an
+upgrade, put the ISO back for one launch.
+
 Press Use Special during dialogue to toggle autoplay.
 
 Missing voices? Put the ISO back, close the game and choose Verify / Repair

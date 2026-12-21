@@ -35,7 +35,7 @@ INSTALLATION
    and click Apply or OK. Start the game in English. Uncheck to restore
    the PC translation. The setting does not change the voice archive.
    Matching voiced pages use the PS2 wording. Unmapped or ambiguous pages,
-   unsupported button prompts, menus and image captions retain PC text.
+   unsupported button prompts and menus retain PC text.
    If the file is absent or unreadable the game keeps its own text.
 5. Launch the DX9 version of the game and speak to an NPC.
 
@@ -55,7 +55,16 @@ Required layout:
 
 CONFIGURATION TOOL
 Open config_dx9.exe and choose Voices Mod.
-- Voice language selects Japanese or English audio.
+- Voice language selects Japanese or English audio only.
+- Check Use Konami English script for the PS2 English versions of all
+  five tabulae and the Alma and Napishtim captions with either voice
+  language. Uncheck it to keep the original PC pictures.
+  If a replacement is missing or unreadable, its PC picture is used.
+  Existing installs can put the US ISO back beside the game for one launch.
+  Setup fills missing images without replacing existing artwork.
+  The 23 DDS files in ps2\assets use about 12.3 MiB:
+  v100-v107 (Alma), v110-v114 (tabulae), v140-v141 and v150-v157 (Napishtim).
+  Keep these extracted images private along with the recorded audio.
 - Voice volume sets the same 0 to 100% level as the in-game slider.
 - Use Konami English script selects PS2 dialogue for supported pages.
 - Lower BGM volume during voices temporarily reduces music during speech.
@@ -71,18 +80,19 @@ Click Apply or OK to save. Cancel discards unsaved settings. Restart the game
 for changes to take effect. The original launcher executable stays unchanged.
 
 VERIFY / REPAIR
-First import writes about 1.62 GB. Once both indexes and the script are in
+First import writes about 1.62 GB. Once both indexes, pictures and script are in
 place, normal launches skip extraction. Run Verify only when you want to
 check the installation. It reads both languages and the disc data each time.
 Keep the ISO connected until the check and any repairs finish.
 
 Close the game and put your US PS2 ISO beside config_dx9.exe. On Voices Mod, choose
-Verify / Repair. Verification checks 8,388 recordings, both voices.idx files
+Verify / Repair. Verification checks 8,388 recordings, both voices.idx files, the 23 PS2 pictures
 and ps2\script\konami.bin. It does not write to these files. If differences are found,
 choose No to keep your files, or Yes to recheck and restore only the flagged files.
 This includes custom versions of the original files. Each replaced file is
 backed up alongside it with a numbered .bak suffix. Cancel in the launcher
 cannot undo repairs. Custom maps, settings and unrelated files are ignored.
+Verify checks the 23 imported images only, leaving menu artwork alone.
 
 UPGRADING FROM THE OLD FOLDER LAYOUT
 Move ys6voice.ini, ys6voice_map.txt and the voice folder from the game root into
@@ -163,6 +173,26 @@ BEHAVIOR
   original delay and the voice to finish before closing/advancing. Ordinary
   button-controlled dialogue still advances when you press the button. Missing
   voice files retain the original timing. No setting is needed to enable this.
+
+TABULA READINGS
+Ask the bard to read a tabula. After the image appears and the initial
+delay ends, he reads the pieces in order. Press OK to close the image and
+stop the reading. Reopening it starts at the beginning. The image stays
+open for you to finish reading even after the last recording ends.
+
+The five sequences use V_Augus_NNN.wav in the selected voice language.
+These are handled separately from the single-clip image caption map.
+
+Tabula   Image     Japanese   English
+Blue     v110.dds  600-603    600-602
+Red      v111.dds  620-623    620-623
+Gold     v112.dds  640-644    640-642
+Black    v113.dds  660-664    660-663
+White    v114.dds  680-684    680-682
+
+English 683 duplicates 663 on the US disc and is absent from the PS2
+White Tabula sequence. Missing parts are skipped and logged as TABULA
+entries when logging is enabled.
 
 CHANGING IMAGE-CAPTION VOICES
 Find the texture name in ps2\ys6voice_map.txt, for example:

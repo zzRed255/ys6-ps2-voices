@@ -36,6 +36,21 @@ For autoplay tests, compile tests/test_read_auto.c with the same libraries
 as the launcher test. Run the resulting executable from the source directory.
 The test uses build/auto-feedback for its temporary audio and settings.
 
+## Tabula playback test
+
+Compile tests/test_tabula.c with the launcher test libraries. Pass the
+installed ps2 directory with a trailing slash. This reads both imported
+voice sets and simulates the audio device and picture callbacks. It checks
+all 40 recordings and early dismissal without modifying the game files.
+
+The US disc uses S_4000/SelTaburasu1 through SelTaburasu5. After showing
+the picture and waiting 60 ticks, each script branches on language and
+issues 0x1290 commands for individual recordings. Both PC languages
+retain the show, delay, input wait and hide. The mod starts at the input
+wait and chains parts on audio completion. To check in game, try each
+colour in both languages and dismiss a reading partway through. Check
+the TABULA entries in the log for order and cancellation.
+
 ## Compact dialogue tests
 
 Compile tests/test_script.c and tests/test_disc_repair.c with the same
@@ -62,3 +77,17 @@ flags and optionally the compact dialogue. Keep the read-only ISO handle
 open across the confirmation prompt so repair uses the same validated
 source. Repair rechecks flagged destinations before backing up and
 replacing them. Cancel releases the plan. No scan cache is written to disk.
+
+## English picture tests
+
+Compile tests/test_captions.c with the launcher test libraries. Pass the
+directory containing the US ISO and a new scratch directory. The test
+uses stand-in audio indexes to exercise an upgrade, then checks the 23
+images, all four voice and script combinations, caching, fallback and repair. It simulates D3D
+texture creation. The scratch directory contains private game data.
+
+caption_import.h reads four compressed scene blocks and expands their
+indexed textures to BGRA. caption_draw.h substitutes the texture at the
+native comparison immediately after the separate portrait mod's binding
+site. The three-entry cache loads on demand. Check in-game with both
+voice languages and the Konami dialogue option off and on.

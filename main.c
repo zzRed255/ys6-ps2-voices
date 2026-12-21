@@ -72,6 +72,9 @@ static HWAVEOUT g_wave = NULL;
 static WAVEHDR g_wave_header;
 static uint32_t g_voice_owner = 0;       /* GoScript that started the current clip */
 static int g_texture_voice = 0;         /* one-based texture assignment; zero for normal dialogue */
+/* The tabula reader owns only one recording at a time. */
+typedef struct { uint32_t owner; int number, next, end; } TabulaReading;
+static TabulaReading tabula;
 static int g_silent_ellipsis, g_napi_voice;
 static uint32_t g_auto_owner, g_auto_boundary, g_auto_scene;
 static int g_auto_enabled, g_auto_wait_logged;
@@ -335,6 +338,7 @@ static void stop_voice(void)
 {
     audio_lock();
     g_voice_owner = 0;
+    tabula=(TabulaReading){0};
     g_texture_voice = 0;
     g_auto_owner = 0;
     g_auto_wait_logged = 0;
@@ -548,10 +552,12 @@ static int play_clip(const char *wav)
 }
 
 static int read_auto_enabled(void); /* Read under audio_lock by the monitor. */
+#include "tabula.h"
 #include "audio_runtime.h"
 #include "auto_advance.h"
 #include "texture_voices.h"
 #include "voice_menu.h"
+#include "caption_draw.h"
 #include "read_auto.h"
 
 /* ---------- log helpers ---------- */
@@ -716,7 +722,7 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID reserved)
         if(g_config_host) { install_config_menu(); return TRUE; }
         lstrcpyA(ini, g_dir); lstrcatA(ini, "ys6voice.ini");
         init_logging(ini);
-        konami_enabled=konami_setting(ini);
+        konami_pictures=konami_enabled=konami_setting(ini);
         read_auto_load(ini);
         {
             char value[64];
@@ -739,6 +745,8 @@ BOOL WINAPI DllMain(HINSTANCE h, DWORD reason, LPVOID reserved)
         g_hooks_installed = install_hook();
         if (g_hooks_installed) g_auto_enabled = install_auto_hook();
         if (g_hooks_installed) install_texture_hooks();
+        if (g_hooks_installed) plog("# English picture hook %s\r\n",
+                                    caption_patch((BYTE *)0x4a5fa0)?"INSTALLED":"unavailable");
         if (g_hooks_installed) install_voice_menu();
         if (g_hooks_installed) read_auto_installed=install_read_auto();
         {

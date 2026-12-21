@@ -39,7 +39,7 @@ static HANDLE konami_open(void)
 static void konami_copy(char *dest,const BYTE *data,const KonamiPage *page)
 {
     unsigned i,n=0;
-    int coloured=0;
+    int coloured=0,previous_space=0;
     if(page->length>=sizeof konami_text[0] || crc32(0,data,page->length)!=page->checksum) return;
     for(i=0;i<page->length;i++) {
         BYTE c=data[i];
@@ -52,16 +52,18 @@ static void konami_copy(char *dest,const BYTE *data,const KonamiPage *page)
             if((len==8 && !memcmp(data+i,"<color:>",8)) ||
                (len==18 && (!memcmp(data+i,"<color:0xffBBFDC2>",18) ||
                             !memcmp(data+i,"<color:0xffacdae8>",18)))) {
-                /* Ur has spaces on both sides of the opening tag. Keep
-                 * the outer space so the highlight starts at the name. */
-                int extra=n && dest[n-1]==' ' && i+len<page->length && data[i+len]==' ';
                 memcpy(dest+n,data+i,len);
                 n+=len;
                 coloured=1;
-                if(extra) i++;
             }
             i+=len-1;
-        } else dest[n++]=(char)c;
+        } else {
+            /* Tags occupy no display width. Remember the last visible
+             * character across them, including opening and reset tags. */
+            if(c==' ' && previous_space) continue;
+            previous_space=(c==' ');
+            dest[n++]=(char)c;
+        }
     }
     dest[n]=0;
     /* All indexed colour pages already fit the PC text box. Preserve

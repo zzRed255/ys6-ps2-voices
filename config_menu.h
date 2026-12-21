@@ -222,7 +222,7 @@ static void config_verify(void)
             wsprintfA(text,"Restored %d files. Any replaced files have numbered .bak copies beside them.",disc_fixed);
             MessageBoxA(g_config_main,text,"Repair complete",MB_ICONINFORMATION);
         } else if(!disc_missing && !disc_changed) {
-            MessageBoxA(g_config_main,"Both voice packs (8,388 clips), both indexes and the Konami script match the US disc.","Verification complete",MB_ICONINFORMATION);
+            MessageBoxA(g_config_main,"Both voice packs (8,388 clips), both indexes, 23 English pictures and the Konami script match the US disc.","Verification complete",MB_ICONINFORMATION);
             break;
         } else {
             wsprintfA(text,"%d missing files and %d changed files.\r\n\r\nRestore all differences from the ISO? Custom replacements will be backed up as numbered .bak files before replacement. Close the game first.\r\n\r\nChoose No to leave all files untouched.",disc_missing,disc_changed);
@@ -240,9 +240,9 @@ static void config_verify(void)
  * Check actual control bounds so the label and its control share one hint. */
 static const struct { int id; const char *title,*body; } hints[]={
     {0,"Help","Point to a setting or select it with Tab to see what it does."},
-    {CFG_LANG,"Voice language","Choose Japanese or English voices. This does not change the dialogue text."},
+    {CFG_LANG,"Voice language","Choose Japanese or English voices. This does not change the text or pictures."},
     {CFG_VOLUME,"Voice volume","Adjust voice volume independently of music and sound effects. This also updates the in-game slider."},
-    {CFG_SCRIPT,"Konami English script","Konami's English localization is recommended for people who want to play with the English voices."},
+    {CFG_SCRIPT,"Konami English script","Use Konami's English dialogue, tabulae and Alma and Napishtim captions with either voice language."},
     {CFG_DUCK,"Lower BGM volume during voices","Lower the music volume while a voice is playing."},
     {CFG_AUTO,"Autoplay dialogue","Automatically advances to the next line. Press the \"Use Special\" button to toggle it on the fly in-game."},
     {CFG_SPEED,"Autoplay speed","Set the delay after speech and text finish."},

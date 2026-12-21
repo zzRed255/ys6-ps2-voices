@@ -8,7 +8,7 @@ int main(int argc,char **argv){
  assert(GetFullPathNameA(argv[2],MAX_PATH,g_dir,NULL)<MAX_PATH-64);
  lstrcatA(g_game_dir,"\\");lstrcatA(g_dir,"\\");
  assert(CreateDirectoryA(g_dir,NULL));
- assert(disc_run(DISC_VERIFY,0)==1 && disc_missing==8391 && !disc_changed);
+ assert(disc_run(DISC_VERIFY,0)==1 && disc_missing==8391+CAPTION_COUNT && !disc_changed);
  assert(pending);
  disc_release(); /* User chose No. A stale repair must not run. */
  assert(disc_run(DISC_REPAIR,0)<0 && !disc_fixed);

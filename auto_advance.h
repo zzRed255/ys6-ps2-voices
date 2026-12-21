@@ -51,6 +51,8 @@ int __attribute__((noinline,used)) auto_gate(uint32_t owner)
 {
     int hold=0;
     audio_lock();
+    if(tabula.owner && tabula.owner==owner && !tabula.next && !IsBadReadPtr((void *)owner,0x1b8))
+        tabula_fetch(owner,*(uint32_t *)(owner+0x1b4));
     if (g_auto_owner && !IsBadReadPtr((void *)owner,0x1b8))
         hold=auto_should_hold(owner,*(uint32_t *)(owner+0x1b4),g_auto_scene_reader());
     audio_unlock();

@@ -6,6 +6,7 @@ typedef struct { HANDLE file; ULONGLONG size; DiscExtent voices[2],script; } Dis
 typedef char DiscName[32];
 static const unsigned disc_counts[2]={4216,4172};
 static const char *const disc_lang[2]={"jp","en"};
+#define CAPTION_COUNT 23
 static HWND disc_status,disc_meter;
 enum { DISC_IMPORT, DISC_VERIFY, DISC_REPAIR };
 static int disc_mode,disc_missing,disc_changed,disc_fixed;
@@ -26,7 +27,7 @@ typedef struct {
     DiscPack packs[2];
     char game[MAX_PATH],dest[MAX_PATH];
     BYTE *script;
-    DWORD script_size;
+    DWORD script_size,pictures;
 } DiscPlan;
 static DiscPlan *pending;
 static BYTE *compare_buf;
@@ -59,7 +60,7 @@ static void disc_progress(const char *phase,DWORD done,DWORD total)
     disc_paint=GetTickCount();
     wsprintfA(message,"Ys VI  -  %s PS2 files\r\n%s   %lu%%   (%lu / %lu %s)",
         disc_actions[disc_mode],phase,(DWORD)(100ULL*done/total),
-        total>1000000?done>>20:done,total>1000000?total>>20:total,total>1000000?"MiB":total<1000?"scenes":"clips");
+        total>1000000?done>>20:done,total>1000000?total>>20:total,total>1000000?"MiB":total==CAPTION_COUNT?"pictures":total<1000?"scenes":"clips");
     SetWindowTextA(disc_status,message);
     if(disc_meter) {
         MoveWindow(disc_meter,16,49,(int)(444ULL*done/total),8,TRUE);
@@ -396,6 +397,8 @@ done:
     return ok;
 }
 
+#include "caption_import.h"
+
 static int disc_run(int mode,int show)
 {
     DiscImage disc;
@@ -422,7 +425,8 @@ static int disc_run(int mode,int show)
         wsprintfA(path,"%svoice\\%s\\voices.idx",g_dir,disc_lang[en]);
         need[en]=mode || !disc_exists(path);
     }
-    if(!need[0] && !need[1] && !copy) { disc_error=NULL; return 1; }
+    DWORD pictures=mode?ALL_CAPTIONS:caption_missing();
+    if(!need[0] && !need[1] && !copy && !pictures) { disc_error=NULL; return 1; }
     if(mode==DISC_REPAIR) {
         disc_error="Run Verify again before repairing files.";
         if(!pending || strcmp(g_game_dir,pending->game) || strcmp(g_dir,pending->dest)) {
@@ -431,6 +435,7 @@ static int disc_run(int mode,int show)
         }
         disc=pending->image;
         copy=pending->script!=NULL;
+        pictures=pending->pictures;
         for(int en=0;en<2;en++) need[en]=pending->packs[en].changed;
     } else if(!disc_open(&disc)) {
         disc_error=disc_seen_iso?"No readable US Ys VI disc (SLUS_209.80) was found. Check the ISO region and file integrity.":
@@ -475,6 +480,10 @@ static int disc_run(int mode,int show)
             wsprintfA(folder,"%sscript",g_dir);
             if(!disc_folder(folder) || !disc_save(script,pending->script,pending->script_size)) goto done;
         } else if(!script_save(disc.file,disc.script.pos,script)) goto done;
+    }
+    if(pictures) {
+        disc_error="Cannot import English tabulae and captions. Check the US ISO and ps2/assets permissions.";
+        if(!caption_import(pending,pictures)) goto done;
     }
     for(int en=0;en<2;en++) if(need[en]) {
         disc_error=en?"English files could not be processed. Close the game and check permissions and space in ps2\\voice\\en.":

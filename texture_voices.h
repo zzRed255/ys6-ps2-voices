@@ -47,6 +47,8 @@ static void __attribute__((fastcall)) on_picture_show(void *self, void *unused,
     (void)unused;
     g_orig_picture_show(self, name, xy);
     texture_shown(name);
+    int number=tabula_number(name);
+    if(number) ensure_voice_start();
     audio_lock();
     finish_napi_sound((uint32_t)self,IsBadReadPtr(self,0x1b8)?0:
                       *(uint32_t *)((uint8_t *)self+0x1b4),texture_voice_id(name));
@@ -59,6 +61,8 @@ static void __attribute__((fastcall)) on_picture_show(void *self, void *unused,
         int id=texture_voice_id(name);
         CopyMemory(script,(uint8_t *)self+0x164,39); script[39]=0;
         audio_lock();
+        if(g_auto_enabled && number)
+            tabula_show((uint32_t)self,number,script,next);
         if (id && g_texture_voice==id && next>=4 && next<0x100000)
             auto_arm((uint32_t)self,1,(uint32_t)id,0x24+(next-4)*4,current_scene_hash(),script);
         audio_unlock();
@@ -70,6 +74,9 @@ static void __attribute__((fastcall)) on_picture_hide(void *self, void *unused, 
     (void)unused;
     g_orig_picture_hide(self, name);
     texture_hidden(name);
+    audio_lock();
+    tabula_hide((uint32_t)self,tabula_number(name));
+    audio_unlock();
 }
 
 static int install_texture_hooks(void)
@@ -94,6 +101,6 @@ static int install_texture_hooks(void)
     *(int32_t *)(sound+1) = (int32_t)((uint32_t)&script_sound_stub - (uint32_t)(sound+5));
     VirtualProtect(sound, span, old, &ignored);
     FlushInstructionCache(GetCurrentProcess(), sound, span);
-    plog("# texture voice hooks INSTALLED (18 assignments)\r\n");
+    plog("# texture voice hooks INSTALLED (18 captions, 5 tabulae)\r\n");
     return 1;
 }
