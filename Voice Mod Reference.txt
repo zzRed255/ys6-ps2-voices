@@ -158,7 +158,9 @@ BEHAVIOR
 - Options uses ps2\assets\w_option.dds and the appropriate English/Japanese
   voice_volume DDS based on the game's text language. Restart after replacing
   textures. If a texture is missing or invalid, the previous menu design is used.
-- Advancing/dismissing dialogue stops its voice.
+- Advancing or dismissing dialogue stops its voice. During the first
+  boss attack, Isha's scream continues after the text disappears so
+  Adol's movement can start on the original animation cue.
 - Voiced pages suppress the normal text boops, even after the recording ends.
 - Unvoiced ellipsis-only pages (... or Japanese ellipses) also suppress text
   boops. Assigned voice clips still play normally.

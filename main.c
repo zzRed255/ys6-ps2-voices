@@ -19,7 +19,7 @@
 static HANDLE g_log = INVALID_HANDLE_VALUE;
 static volatile LONG g_count = 0;
 static char g_dir[MAX_PATH];             /* mod folder: <exe>\ps2\ */
-static char g_game_dir[MAX_PATH];        /* executable folder; proxy DLLs and ISO */
+static char g_game_dir[MAX_PATH];        /* executable folder; DirectSound proxy and ISO */
 static CRITICAL_SECTION g_audio_lock;
 static INIT_ONCE g_audio_once = INIT_ONCE_STATIC_INIT;
 static BOOL CALLBACK init_audio_lock(PINIT_ONCE once, PVOID param, PVOID *context)
@@ -256,10 +256,6 @@ static __attribute__((unused)) const char *find_clip(uint32_t key, uint32_t offs
     return find_clip_scene(key, offset, 0);
 }
 
-#ifndef PORTRAIT_DATA
-#define PORTRAIT_DATA(address) ((void *)(uintptr_t)(address))
-#endif
-
 /* The scene loader uses table[current_scene * 0xe8 + 4] as its map path. */
 static uint32_t scene_path_hash(const char *path)
 {
@@ -284,8 +280,8 @@ static uint32_t current_scene_hash(void)
     uint8_t *table;
     const char *path;
     if (!g_scene_ready) return 0;
-    index = *(uint32_t *)PORTRAIT_DATA(0x579930);
-    table = *(uint8_t **)PORTRAIT_DATA(0x578bfc);
+    index = *(uint32_t *)(uintptr_t)0x579930;
+    table = *(uint8_t **)(uintptr_t)0x578bfc;
     if (!table || index >= 4096) return 0;
     path = (const char *)(table + index * 0xe8 + 4);
     return IsBadReadPtr(path, 65) ? 0 : scene_path_hash(path);

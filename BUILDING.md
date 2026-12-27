@@ -36,6 +36,14 @@ For autoplay tests, compile tests/test_read_auto.c with the same libraries
 as the launcher test. Run the resulting executable from the source directory.
 The test uses build/auto-feedback for its temporary audio and settings.
 
+## Timed dialogue test
+
+Build tests/test_auto_advance.c with the launcher test libraries. Run it
+without arguments. The test simulates an active audio queue and runs
+the x86 timing hook for all 90 entries. Both localizations of Isha's
+first boss scream must resume at the native textbox close instruction
+with audio still active. The other 88 entries retain their voice waits.
+
 ## Tabula playback test
 
 Compile tests/test_tabula.c with the launcher test libraries. Pass the
@@ -88,6 +96,5 @@ texture creation. The scratch directory contains private game data.
 
 caption_import.h reads four compressed scene blocks and expands their
 indexed textures to BGRA. caption_draw.h substitutes the texture at the
-native comparison immediately after the separate portrait mod's binding
-site. The three-entry cache loads on demand. Check in-game with both
+native texture comparison before SetTexture. The three-entry cache loads on demand. Check in-game with both
 voice languages and the Konami dialogue option off and on.

@@ -1,6 +1,5 @@
 /* Substitute only the texture passed to SetTexture. The original picture
- * still owns its resource, dimensions, animation and fade. The portrait
- * mod can independently choose a texture at the preceding instruction. */
+ * still owns its resource, dimensions, animation and fade. */
 typedef struct { int id; void *texture; } CaptionSlot;
 /* Preserve the checkbox even if the dialogue loader falls back to PC
  * text. The DDS files are independent of konami.bin and voice language. */

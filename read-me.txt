@@ -1,32 +1,51 @@
-Ys VI - PS2 Voices Mod
+Ys VI - PS2 Voices Mod v1.1.1
+
+UPDATING FROM v1.1.0
+
+Close the game and launcher. Back up the Voices mod's dsound.dll and
+replace just that file. Keep your ps2 folder. No ISO is needed for this
+timing fix. If a different mod also uses dsound.dll, back it up before
+switching. This DLL provides only the Voices mod.
+
+UPDATING FROM v1.0.0
+
+1. Close the game and config_dx9.exe. Back up your current dsound.dll.
+2. Copy ONLY dsound.dll from this ZIP into the folder containing
+   ys6_win_dx9.exe. Replace the old mod DLL. Keep your existing ps2
+   folder, including your settings, voice map and recordings.
+3. Put your uncompressed US PS2 ISO (SLUS_209.80) beside ys6_win_dx9.exe
+   and launch the game once. Wait for setup to add the 23 new pictures
+   to ps2\assets. Your existing voices do not need to be extracted again.
+   Once setup finishes, you can move the ISO away.
+4. To see the PS2 pictures, close the game, open config_dx9.exe and
+   check "Use Konami English script" on the Voices Mod tab. Click OK.
+
+FIRST-TIME INSTALLATION
 
 You need the Windows DX9 version of Ys VI and an uncompressed ISO of
 your own US PlayStation 2 disc (SLUS_209.80). Allow 2 GB of free space.
 
 1. Close the game and launcher. Open the folder containing ys6_win_dx9.exe.
-   If another mod uses dsound.dll, don't overwrite it. If updating this
-   mod, back up your ps2 settings and any custom files first.
-
+   If another mod uses dsound.dll, don't overwrite it.
 2. Extract this ZIP into that folder. You should see dsound.dll and the
    ps2 folder next to ys6_win_dx9.exe.
-
-3. Put your US PS2 .iso in the same folder. Launch the DX9 game and
+3. Put your US PS2 ISO in the same folder. Launch ys6_win_dx9.exe and
    wait for setup to finish. You can move the ISO away afterward.
 
-4. Japanese voices are on by default. To switch to English, close the
-   game, open config_dx9.exe and choose Voices Mod. For English voices,
-   try "Use Konami English script" too. Click OK and start the game.
+SETTINGS
 
-With either voice language, check "Use Konami English script" to use
-the PS2 English tabulae and captions for Alma and Napishtim. Uncheck
-it for the original PC pictures. If the pictures are missing after an
-upgrade, put the ISO back for one launch.
+Open config_dx9.exe with the game closed and choose Voices Mod.
+Japanese voices are selected by default. You can switch to English here.
+
+"Use Konami English script" changes supported English dialogue and the
+pictures for all five tabulae, Alma and Napishtim. Leave it unchecked
+for the original PC text and pictures. Either voice language works
+with either setting. Click OK and start the game.
 
 Press Use Special during dialogue to toggle autoplay.
 
-Missing voices? Put the ISO back, close the game and choose Verify / Repair
-in the Voices Mod tab. The log is saved in ps2\ys6voice.log. To turn it
-off, set Enable logging=false in ps2\ys6voice.ini and restart the game.
+Missing voices or pictures? Close the game, put the ISO back and choose
+Verify / Repair in the Voices Mod tab. The log is saved in ps2\ys6voice.log.
+To turn it off, set Enable logging=false in ps2\ys6voice.ini and restart.
 
-For manual setup, updates and troubleshooting, see
-voices-docs\Voice Mod Reference.txt.
+For manual setup and troubleshooting, see voices-docs\Voice Mod Reference.txt.

@@ -7,6 +7,10 @@ typedef struct {
 } AutoBoundary;
 #include "auto_advance_table.h"
 
+/* Only the two text localizations of Isha's first boss scream share this
+ * exception. Each successful arm replaces this value along with the owner. */
+static int auto_isha_scream;
+
 static void auto_arm(uint32_t owner, uint32_t kind, uint32_t key,
                      uint32_t offset, uint32_t scene, const char *script)
 {
@@ -16,6 +20,9 @@ static void auto_arm(uint32_t owner, uint32_t kind, uint32_t key,
         const AutoBoundary *b = &g_auto_boundaries[i];
         if (b->kind==kind && b->key==key && b->offset==offset && b->scene==scene &&
             !lstrcmpiA(script,b->script)) {
+            auto_isha_scream = kind==0 && scene==0x4A84A4FBu && offset==0x3ECu &&
+                (key==0x0747395Du || key==0x73FD5375u) &&
+                !lstrcmpiA(script,"StartBossBattleEvent");
             g_auto_owner=owner; g_auto_boundary=b->boundary; g_auto_scene=scene;
             g_auto_wait_logged=0;
             return;
@@ -33,6 +40,18 @@ static int auto_should_hold(uint32_t owner, uint32_t pc, uint32_t scene)
         return 0;
     }
     if (owner != g_auto_owner || pc != g_auto_boundary) return 0;
+    /* The native 44-tick wait already ran. Let CloseMessage execute on
+     * time so Adol intercepts the attack. Detach just this page from
+     * dismissal, leaving the audio device and normal replacement intact. */
+    if (auto_isha_scream) {
+        g_auto_owner=0;
+        if (g_voice_owner==owner) {
+            g_voice_owner=0;
+            g_voiced_dialogue=0;
+        }
+        plog("AUTO Isha scream: native timing at 00000408, voice continues\r\n");
+        return 0;
+    }
     if (!voice_is_active()) {
         if (g_auto_wait_logged) plog("AUTO voice complete; script resumes\r\n");
         g_auto_owner=0; g_auto_wait_logged=0;

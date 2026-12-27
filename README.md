@@ -2,9 +2,13 @@
 
 Play *Ys VI: The Ark of Napishtim* on Windows with Japanese or English voices from the US PlayStation 2 release. Keep the PC translation or switch supported dialogue to Konami's English script.
 
+## v1.1.1
+
+Isha's scream now continues after the textbox closes during the first boss attack. Adol can intercept the attack on the original cue. To update from v1.1.0, close the game and launcher and replace only the Voices mod's `dsound.dll`. Keep your existing `ps2` folder. No new extraction is needed.
+
 ## Install
 
-1. Download **ys6-voices.zip** from **Releases**. GitHub's automatic source archives are for developers.
+1. Download **ys6-voices-v1.1.1.zip** from **Releases**. GitHub's automatic source archives are for developers.
 2. Close the game and launcher. Extract the ZIP beside `ys6_win_dx9.exe`. Back up custom settings before updating. If a different mod uses `dsound.dll`, keep that file and check compatibility before installing.
 3. Put your own uncompressed US PS2 disc image (`SLUS_209.80`, `.iso`) beside the executable. Allow about 2 GB of free space. Start the DX9 game and let it import both voice packs, English dialogue and 23 English pictures. You can move the ISO away afterward.
 4. Japanese voices are selected by default. To switch languages or adjust settings, close the game and open **config_dx9.exe → Voices Mod**.
@@ -18,7 +22,7 @@ The mod requires the Windows DX9 game. It has been tested on GOG, and a player h
 - Listen to the bard read all five tabulae in Japanese or English. Close the image to stop the reading.
 - Check **Use Konami English script** to display the PS2 English tabulae and captions for Alma and Napishtim. Uncheck it to keep the PC images. Both choices work with either voice language.
 
-  **Upgrading?** Put your US ISO back beside the game for one launch to add the pictures to `ps2/assets`. Existing audio and settings are preserved by the importer.
+  **Upgrading from v1.0.0?** Put your US ISO back beside the game for one launch to add the pictures to `ps2/assets`. Existing audio and settings are preserved by the importer.
 - Check imported files with **Verify / Repair**. Replacing changed files requires confirmation and creates numbered backups.
 
 Some lines have no matching recording. Menus and some dialogue keep the PC text. See the [full reference](Voice%20Mod%20Reference.txt) for manual installation, compatibility and troubleshooting.
